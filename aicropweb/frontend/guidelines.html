@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guidelines - CropNexa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #0f1c17 url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") no-repeat center/cover;
+    color: #fff;
+    min-height: 100vh;
+}
+
+header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        padding: 25px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+    }
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 26px;
+    font-weight: 700;
+}
+.logo img { width: 40px; }
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+nav a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: 0.3s;
+}
+nav a:hover { opacity: 0.7; }
+.plant-btn {
+    padding: 8px 22px;
+    border: 2px solid #45e345;
+    background: transparent;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.plant-btn:hover {
+    background: #45e345;
+    color: #004400;
+}
+
+/* Section */
+.section {
+    padding: 150px 40px 100px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.section .title {
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.section .subtitle {
+    font-size: 18px;
+    margin-bottom: 60px;
+    color: #cce8b3;
+}
+
+/* Timeline */
+.timeline {
+    position: relative;
+    margin: 50px 0;
+    padding-left: 40px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 25px;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: #45e345;
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s ease;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-item .circle {
+    position: absolute;
+    left: 10px;
+    width: 30px;
+    height: 30px;
+    background: #004400;
+    border: 3px solid #45e345;
+    border-radius: 50%;
+    color: #45e345;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.timeline-item .content {
+    margin-left: 60px;
+    background: rgba(0,0,0,0.6);
+    padding: 20px 25px;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.timeline-item .content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.timeline-item .content p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cce8b3;
+}
+
+/* Scroll animations */
+@media (max-width: 600px) {
+    .timeline::before { left: 15px; }
+    .timeline-item .circle { left: -5px; }
+    .timeline-item .content { margin-left: 50px; padding: 15px 20px; }
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(6px);
+    margin-top: 80px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/7657/7657425.png">
+        🍃CROPNEXA
+    </div>
+    <nav>
+    <a href="{{ url_for('home') }}">HOME</a>
+    <a href="{{ url_for('about') }}">ABOUT US</a>
+    <a href="{{ url_for('guidelines') }}">GUIDELINES</a>
+
+        <button class="plant-btn">CONTACT US</button>
+    </nav>
+</header>
+
+<section class="section">
+    <h1 class="title">Usage Guidelines</h1>
+    <p class="subtitle">Follow these professional steps for accurate crop recommendations</p>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="circle">1</div>
+            <div class="content">
+                <h3>Upload Soil Image</h3>
+                <p>Capture a clear soil photo in natural light. Avoid stones, leaves, or debris. Multiple angles improve AI analysis.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">2</div>
+            <div class="content">
+                <h3>Enable Location</h3>
+                <p>Allow GPS access to fetch real-time weather data. This ensures accurate crop recommendations based on your area.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">3</div>
+            <div class="content">
+                <h3>Weather Analysis</h3>
+                <p>Checks temperature, humidity, rainfall, and seasonal changes automatically. AI suggests crops that will thrive.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">4</div>
+            <div class="content">
+                <h3>AI Soil Evaluation</h3>
+                <p>Analyzes soil color, texture, and dryness. Detects nutrient levels and matches soil with suitable crops.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">5</div>
+            <div class="content">
+                <h3>View Recommendations</h3>
+                <p>Receive the list of suitable crops for your soil, season, and weather conditions. Prioritize crops for better yield.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="circle">6</div>
+            <div class="content">
+                <h3>Do's & Don'ts</h3>
+                <p>Use clear images, avoid shadows, enable location, follow AI suggestions, and recheck recommendations periodically.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 CropNexa — Smart Guidelines for Smarter Farming
+</footer>
+
+<script>
+// Fade-in timeline items on scroll
+const items = document.querySelectorAll('.timeline-item');
+
+function revealTimeline() {
+    const windowHeight = window.innerHeight;
+    items.forEach(item => {
+        const top = item.getBoundingClientRect().top;
+        if(top < windowHeight - 100) {
+            item.classList.add('visible');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealTimeline);
+window.addEventListener('load', revealTimeline);
+</script>
+
+</body>
+</html>

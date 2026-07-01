@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Upload Soil Photo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  overflow-y: auto;
+  position: relative;
+
+  background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") 
+              no-repeat center/cover;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+/* Dark + Blur overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.071); /* dark overlay */
+  backdrop-filter: blur(6px);       /* blur effect */
+  z-index: -1;                      /* behind content */
+}
+
+
+/* PARTICLES */
+.particle{
+  position:absolute;
+  font-size:20px;
+  opacity:0.7;
+  pointer-events:none;
+  animation:float linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(100vh);}
+  to{transform:translateY(-100px);}
+}
+
+/* PAGE TITLE */
+h1{
+  text-align:center;
+  font-size:56px;              /* 🔥 BIG TITLE */
+  margin:50px 10px 40px;
+  font-weight:800;
+  color:#ffeb3b;
+  letter-spacing:1.5px;
+  text-shadow:
+    3px 3px 12px rgba(0,0,0,0.9),
+    0 0 25px rgba(255,235,59,0.4);
+}
+
+/* TEXT SECTIONS (NO BOXES) */
+.text-section{
+  max-width:900px;
+  margin:30px auto;
+  padding:0 24px;
+}
+
+
+.text-section h2{
+  font-size:34px;
+  font-weight:800;
+  margin-bottom:20px;
+  color:#ffeb3b;
+  text-align:left;
+  text-shadow:3px 3px 10px rgba(0,0,0,0.8);
+}
+
+.text-section ul{
+  padding-left:28px;
+}
+
+.text-section li{
+  font-size:20px;
+  margin-bottom:14px;
+  line-height:1.8;
+}
+
+
+/* ANGLES */
+.angle-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:flex-start;
+}
+
+
+.angle-card{
+  background:rgba(0,0,0,0.25);
+  padding:18px 20px;
+  border-radius:18px;
+  font-size:18px;
+  font-weight:600;
+  min-width:150px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35);
+}
+
+
+/* ONLY UPLOAD BOX */
+.upload-box{
+  max-width:440px;
+  margin:40px auto 20px;
+  background:rgba(255,255,255,0.22);
+  backdrop-filter:blur(14px);
+  border-radius:30px;
+  padding:40px 30px;
+  text-align:center;
+  box-shadow:0 25px 55px rgba(0,0,0,0.6);
+}
+
+
+.upload-box h2{
+  font-size:26px;
+  margin: 40px auto 30px; /* reduced top & bottom */
+  padding: 30px 20px; 
+  font-weight:700;
+}
+
+
+input[type="file"]{ display:none; }
+
+label{
+  display:inline-block;
+  background:#ffeb3b;
+  color:#4caf50;
+  padding:14px 28px;
+  border-radius:15px;
+  cursor:pointer;
+  font-weight:700;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+label:hover{
+  background:#fff176;
+}
+
+/* SUBMIT */
+button{
+  display:block;
+  width:320px;
+  margin:20px auto 40px;
+  padding:18px;
+  font-size:22px;
+  font-weight:800;
+  background:#ffeb3b;
+  border:none;
+  border-radius:18px;
+  cursor:pointer;
+  box-shadow:0 12px 28px rgba(0,0,0,0.5);
+}
+
+.angle-row{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  margin:30px auto 70px;
+  max-width:1000px;
+}
+
+.angle-card{
+  width:220px;
+  text-align:center;
+}
+
+.angle-card img{
+  width:100%;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+.angle-card p{
+  margin-top:12px;
+  font-size:18px;
+  font-weight:600;
+}
+
+.ok{ color:#7CFF7C; }
+.bad{ color:#FF6B6B; }
+.camera-section{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 20px;
+}
+
+.camera-section h2{
+  font-size:34px;
+  margin-bottom:30px;
+  color:#ffeb3b;
+  text-align:center;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.8);
+}
+
+.camera-row{
+  display:flex;
+  gap:30px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+.camera-item{
+  width:260px;
+  text-align:center;
+}
+
+.camera-item img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.6);
+  transition:transform 0.3s;
+}
+
+.camera-item img:hover{
+  transform:scale(1.05);
+}
+
+.camera-item h3{
+  margin-top:15px;
+  font-size:20px;
+}
+
+.ok{
+  color:#00e676;
+  font-weight:700;
+}
+
+.no{
+  color:#ff5252;
+  font-weight:700;
+}
+
+
+button:hover{
+  background:#fdd835;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+  h1{font-size:28px;}
+}
+</style>
+</head>
+
+<body>
+<h1 id="pageTitle">Upload Your Soil Photo</h1>
+
+<!-- 1️⃣ GUIDELINES -->
+<section class="text-section">
+  <h2>📋 Guidelines Before Taking Photo</h2>
+  <ul>
+    <li>Use natural daylight (morning preferred)</li>
+    <li>Remove stones, leaves, and debris</li>
+    <li>Soil should be slightly moist, not wet</li>
+    <li>Avoid shadows & flash</li>
+  </ul>
+</section>
+
+<div class="camera-section">
+  <h2>📐 Correct Camera Angle</h2>
+
+  <div class="camera-row">
+    <div class="camera-item good">
+      <img src="soil3.jpg">
+      <h3>Top View</h3>
+      <p class="ok">✔ Recommended</p>
+    </div>
+
+    <div class="camera-item good">
+<img src="better.jpg">
+      <h3>45° Angle</h3>
+      <p class="ok">✔ Acceptable</p>
+    </div>
+
+    <div class="camera-item bad">
+<img src="wrong.jpg">
+      <h3>Too Far</h3>
+      <p class="no">✖ Avoid</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- 4️⃣ UPLOAD BOX (ONLY BOX) -->
+<section class="upload-box">
+  <h2>📷 Upload Soil Image</h2>
+  <label for="soilPhoto">Choose File 📸</label>
+  <input type="file" id="soilPhoto" accept="image/*">
+</section>
+
+<!-- 5️⃣ SUBMIT -->
+<button id="submitBtn">Submit</button>
+
+
+<script>
+/* LANG + AUDIO (UNCHANGED) */
+const uploadTranslations = {
+  english:{title:"Upload Your Soil Photo", submit:"Submit"},
+  hindi:{title:"अपना मिट्टी फोटो अपलोड करें", submit:"सबमिट"},
+  telugu:{title:"మీ మట్టి ఫోటో అప్లోడ్ చేయండి", submit:"సబ్మిట్"},
+  tamil:{title:"உங்கள் மண் புகைப்படத்தை பதிவேற்றவும்", submit:"சமர்ப்பிக்கவும்"},
+  kannada:{title:"ನಿಮ್ಮ ಮಣ್ಣು ಫೋಟೋ ಅಪ್ಲೋಡ್ ಮಾಡಿ", submit:"ಸಲ್ಲಿಸು"},
+  malayalam:{title:"നിങ്ങളുടെ മണ്ണ് ഫോട്ടോ അപ്‌ലോഡ് ചെയ്യുക", submit:"സബ്മിറ്റ്"},
+  bengali:{title:"আপনার মাটি ফটো আপলোড করুন", submit:"জমা দিন"},
+  marathi:{title:"आपला माती फोटो अपलोड करा", submit:"सादर करा"},
+  gujarati:{title:"તમારું માટી ફોટો અપલોડ કરો", submit:"સબમિટ"},
+  punjabi:{title:"ਆਪਣਾ ਮਿੱਟੀ ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ", submit:"ਸਮਰਪਿਤ ਕਰੋ"},
+  odia:{title:"ଆପଣଙ୍କର ମାଟି ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ", submit:"ଦାଖଲ କରନ୍ତୁ"},
+  assamese:{title:"আপোনাৰ মাটি ফটো আপলোড কৰক", submit:"জমা দিয়ক"},
+  sindhi:{title:"پنهنجو مٽي فوٽو اپلوڊ ڪريو", submit:"جمع ڪر"},
+  kashmiri:{title:"اپنا مٹی فوٹو اپ لوڈ کریں", submit:"جمع کریں"},
+  bhojpuri:{title:"अपना माटी फोटो अपलोड करीं", submit:"सबमिट करीं"},
+
+  // ⭐ International Languages
+  french:{title:"Téléchargez votre photo de sol", submit:"Soumettre"},
+  arabic:{title:"قم بتحميل صورة التربة الخاصة بك", submit:"إرسال"},
+  chinese:{title:"上传您的土壤照片", submit:"提交"},
+  japanese:{title:"土壌の写真をアップロード", submit:"送信"},
+  german:{title:"Laden Sie Ihr Bodenfoto hoch", submit:"Absenden"},
+  portuguese:{title:"Carregue sua foto do solo", submit:"Enviar"},
+  italian:{title:"Carica la foto del tuo terreno", submit:"Invia"},
+  russian:{title:"Загрузите фото вашей почвы", submit:"Отправить"},
+  korean:{title:"토양 사진 업로드", submit:"제출"},
+  spanish:{title:"Sube la foto de tu suelo", submit:"Enviar"}
+
+
+};
+
+const audioMap = {
+  english: "{{ url_for('static', filename='audios/english1.mp3') }}",
+  hindi: "{{ url_for('static', filename='audios/hindi1.mp3') }}",
+  telugu: "{{ url_for('static', filename='audios/telugu1.mp3') }}",
+  tamil: "{{ url_for('static', filename='audios/tamil1.mp3') }}",
+  kannada: "{{ url_for('static', filename='audios/kannada1.mp3') }}",
+  malayalam: "{{ url_for('static', filename='audios/malayalam1.mp3') }}",
+  bengali: "{{ url_for('static', filename='audios/bengali1.mp3') }}",
+  marathi: "{{ url_for('static', filename='audios/marathi1.mp3') }}",
+  gujarati: "{{ url_for('static', filename='audios/gujarati1.mp3') }}",
+  punjabi: "{{ url_for('static', filename='audios/punjabi1.mp3') }}",
+  odia: "{{ url_for('static', filename='audios/odia1.mp3') }}",
+  assamese: "{{ url_for('static', filename='audios/assamese1.mp3') }}",
+  sindhi: "{{ url_for('static', filename='audios/sindhi1.mp3') }}",
+  kashmiri: "{{ url_for('static', filename='audios/kashmiri1.mp3') }}",
+  bhojpuri: "{{ url_for('static', filename='audios/bhojpuri1.mp3') }}",
+  french: "{{ url_for('static', filename='audios/french1.mp3') }}",
+  arabic: "{{ url_for('static', filename='audios/arabic1.mp3') }}",
+  chinese: "{{ url_for('static', filename='audios/chinese1.mp3') }}",
+  japanese: "{{ url_for('static', filename='audios/japanese1.mp3') }}",
+  german: "{{ url_for('static', filename='audios/german1.mp3') }}",
+  portuguese: "{{ url_for('static', filename='audios/portuguese1.mp3') }}",
+  italian: "{{ url_for('static', filename='audios/italian1.mp3') }}",
+  russian: "{{ url_for('static', filename='audios/russian1.mp3') }}",
+  korean: "{{ url_for('static', filename='audios/korean1.mp3') }}",
+  spanish: "{{ url_for('static', filename='audios/spanish1.mp3') }}"
+};
+
+let audioPlayer=new Audio();
+
+window.onload=()=>{
+  const lang=localStorage.getItem("selectedLang")||"english";
+  if(uploadTranslations[lang]){
+    pageTitle.innerText=uploadTranslations[lang].title;
+    submitBtn.innerText=uploadTranslations[lang].submit;
+    audioPlayer.src=audioMap[lang];
+    audioPlayer.play();
+  }
+};
+
+/* PARTICLES */
+const emojis=['🌱','🌾','💧','🌿'];
+for(let i=0;i<25;i++){
+  let e=document.createElement("div");
+  e.className="particle";
+  e.innerText=emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left=Math.random()*100+"%";
+  e.style.animationDuration=(10+Math.random()*15)+"s";
+  document.body.appendChild(e);
+}
+
+/* SUBMIT */
+submitBtn.onclick=async()=>{
+  const file=soilPhoto.files[0];
+  if(!file){ alert("Please upload image"); return; }
+
+  navigator.geolocation.getCurrentPosition(async(pos)=>{
+    let fd=new FormData();
+    fd.append("image",file);
+    fd.append("lat",pos.coords.latitude);
+    fd.append("lon",pos.coords.longitude);
+
+    const res=await fetch("http://127.0.0.1:5000/predict",{method:"POST",body:fd});
+    const result=await res.json();
+
+    localStorage.setItem("predictionResult",JSON.stringify(result));
+    localStorage.setItem("uploadedImage",URL.createObjectURL(file));
+
+    window.location.href="{{ url_for('crop') }}";
+  });
+};
+</script>
+
+</body>
+</html>

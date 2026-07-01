@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Language - CropNexa</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4caf50, #2e7d32);
+    overflow-x: hidden;
+    color: #fff;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    text-shadow: 2px 4px 10px rgba(0,0,0,0.5);
+  }
+
+  p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+
+  .languages-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  .lang-card {
+    flex: 0 0 auto;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 25px 20px;
+    text-align: center;
+    transition: transform 0.4s, background 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+    min-width: 130px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  }
+
+  .lang-card:hover {
+    transform: translateY(-10px) scale(1.08);
+    background: rgba(255,255,255,0.2);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  }
+
+  .lang-icon {
+    font-size: 50px;
+    margin-bottom: 12px;
+    text-shadow: 0 0 6px rgba(0,0,0,0.7);
+  }
+
+  .lang-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+  }
+
+  /* Scrollbar hidden */
+  .languages-container::-webkit-scrollbar { display: none; }
+  .languages-container { -ms-overflow-style: none; scrollbar-width: none; }
+
+  @media (max-width: 768px) {
+    .lang-card {
+      min-width: 110px;
+      padding: 20px 15px;
+    }
+    .lang-icon {
+      font-size: 40px;
+    }
+    h1 {
+      font-size: 32px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>🌱 Choose Your Language</h1>
+<p>Select your preferred language to continue</p>
+
+<div class="languages-container">
+  <div class="lang-card" onclick="selectLanguage('English')">
+    <div class="lang-icon">🇬🇧</div>
+    <h3>English</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Hindi')">
+    <div class="lang-icon">🇮🇳</div>
+    <h3>हिंदी</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Telugu')">
+    <div class="lang-icon">🌾</div>
+    <h3>తెలుగు</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Tamil')">
+    <div class="lang-icon">🍃</div>
+    <h3>தமிழ்</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Kannada')">
+    <div class="lang-icon">🌿</div>
+    <h3>ಕನ್ನಡ</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Malayalam')">
+    <div class="lang-icon">🍀</div>
+    <h3>മലയാളം</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Bengali')">
+    <div class="lang-icon">🪷</div>
+    <h3>বাংলা</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Marathi')">
+    <div class="lang-icon">🌱</div>
+    <h3>मराठी</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Gujarati')">
+    <div class="lang-icon">🍂</div>
+    <h3>ગુજરાતી</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Punjabi')">
+    <div class="lang-icon">🌻</div>
+    <h3>ਪੰਜਾਬੀ</h3>
+  </div>
+  <div class="lang-card" onclick="selectLanguage('Odia')">
+    <div class="lang-icon">🌼</div>
+    <h3>ଓଡ଼ିଆ</h3>
+  </div>
+</div>
+
+<script>
+function selectLanguage(lang) {
+  alert("You selected: " + lang);
+  // Redirect example
+  window.location.href = "dashboard.html?lang=" + lang;
+}
+</script>
+
+</body>
+</html>

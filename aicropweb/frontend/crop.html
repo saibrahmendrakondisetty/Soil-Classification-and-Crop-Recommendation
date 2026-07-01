@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop Recommendations</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") 
+              no-repeat center/cover;    color: #fff;
+    padding: 20px;
+  }
+
+  .container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    padding: 40px 30px;
+    border-radius: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    max-width: 650px;
+    width: 100%;
+    text-align: center;
+    transition: transform 0.3s;
+  }
+  .container:hover { transform: translateY(-5px); }
+
+  h1 {
+    font-size: 36px;
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: #ffeb3b;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+  }
+
+  #soilImage {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 20px;
+    margin: 20px auto;
+    display: block;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+    transition: transform 0.3s;
+  }
+  #soilImage:hover { transform: scale(1.03); }
+
+  .card {
+    background: rgba(0,0,0,0.3);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+    color: #e0e0e0;
+  }
+
+  .highlight {
+    font-weight: 700;
+    font-size: 20px;
+    color: #ffeb3b;
+  }
+
+  button {
+    margin-top: 25px;
+    padding: 14px 30px;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ffeb3b, #fdd835);
+    color: #4caf50;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  }
+  button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+  }
+
+  /* Responsive */
+  @media(max-width:480px){
+    h1 { font-size:28px; }
+    h2 { font-size:20px; }
+    p { font-size:16px; }
+    button { font-size:16px; padding:12px 25px; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌱 Crop Recommendations</h1>
+
+    <img id="soilImage" alt="Uploaded soil image">
+
+    <div class="card">
+      <h2>Soil Type</h2>
+      <p class="highlight" id="soilTypeName">Loading...</p>
+    </div>
+
+    <div class="card">
+      <h2>Ideal Conditions</h2>
+      <p id="conditions">Loading...</p>
+    </div>
+
+    <div class="card">
+      <h2>Best Recommended Crop 🌾</h2>
+      <p class="highlight" id="bestCrop">Loading...</p>
+    </div>
+
+    <button id="backBtn">Upload Another Photo</button>
+  </div>
+
+<script>
+window.onload = function() {
+    const result = JSON.parse(localStorage.getItem("predictionResult") || "{}");
+    const uploadedImage = localStorage.getItem("uploadedImage");
+
+    if (uploadedImage) {
+        document.getElementById("soilImage").src = uploadedImage;
+    }
+
+    if (!result || Object.keys(result).length === 0) {
+        document.getElementById("soilTypeName").innerText = "No Data";
+        document.getElementById("conditions").innerText = "N/A";
+        document.getElementById("bestCrop").innerText = "Please upload a soil image first.";
+        return;
+    }
+
+    if (result.error) {
+        document.getElementById("soilTypeName").innerText = "Invalid Image";
+        document.getElementById("conditions").innerText = "N/A";
+        document.getElementById("bestCrop").innerText = result.error;
+        return;
+    }
+
+    const soilType = result.soil_type || "Unknown";
+    const bestCrop = result.best_crop || "N/A";
+    const confidence = result.confidence || "N/A";
+
+    const live = result.live_weather || {};
+    const temperature = live.temperature ?? "N/A";
+    const humidity = live.humidity ?? "N/A";
+    const rainfall = live.rainfall ?? "N/A";
+
+    document.getElementById("soilTypeName").innerText = soilType;
+    document.getElementById("conditions").innerText =
+        `🌡 ${temperature} °C | 💧 ${humidity}% | 🌧 ${rainfall} mm`;
+    document.getElementById("bestCrop").innerText = `${bestCrop} (${confidence})`;
+}
+
+// Back button
+document.getElementById("backBtn").addEventListener("click", () => {
+    window.location.href = "{{ url_for('upload') }}";
+});
+</script>
+</body>
+</html>

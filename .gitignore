@@ -1,0 +1,13 @@
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+aicropweb/backend/uploads/
+aicropweb/backend/models/*.h5
+aicropweb/backend/models/*.keras
+
+.env
+.DS_Store
+Thumbs.db

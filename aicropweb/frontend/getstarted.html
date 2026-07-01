@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropNexa - AI-Powered Crop Recommendation</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+  body { background:#fff; color:#333; }
+header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        padding: 25px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 26px;
+        font-weight: 700;
+        letter-spacing: 2px;
+    }
+    
+    .logout-btn {
+    background: transparent;
+    color: #fff;
+    border: 2px solid #ff4d4d;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 20px;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #ff4d4d;
+    color: #000;
+    transform: scale(1.05);
+}
+     .logo img { width: 40px; }
+     nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        font-size: 16px;
+    }
+    .menu-icon { font-size: 24px; cursor: pointer; position: relative; }
+    .plant-btn {
+        padding: 10px 26px;
+        border: 2px solid #45e345;
+        background: transparent;
+        color: white;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+    } .menu-icon { font-size: 24px; cursor: pointer; position: relative; }
+    .dropdown-menu {
+        display: none;
+        position: absolute;
+        top: 35px;
+        right: 0;
+        background: #45e345;
+        color: white;
+        border-radius: 10px;
+        padding: 10px 20px;
+        flex-direction: column;
+        gap: 10px;
+        z-index: 100;
+    }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-y: auto;
+  position: relative;
+
+  background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") 
+              no-repeat center/cover;
+  background-attachment: fixed;
+  color: #fff;
+}
+
+/* Dark + Blur overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.071); /* dark overlay */
+  backdrop-filter: blur(6px);       /* blur effect */
+  z-index: -1;                      /* behind content */
+}
+    .dropdown-menu a {
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+    }
+   nav a { text-decoration: none; color: white; transition: 0.3s; }
+    nav a:hover { opacity: 0.7; }
+  nav .logo { font-size:24px; font-weight:700; color:#82c91e; display:flex; align-items:center; }
+  nav ul { list-style:none; display:flex; }
+  nav ul li { margin-left:30px; }
+  nav ul li a { text-decoration:none; color:#fff; font-weight:500; padding:8px 15px; border-radius:6px; transition:0.3s;}
+  nav ul li a:hover { background:#82c91e; color:#000; }
+  nav .contact-btn { border:2px solid #82c91e; padding:8px 18px; border-radius:6px; transition:0.3s; }
+  nav .contact-btn:hover { background:#82c91e; color:#000; }
+
+  .hero {
+    height:100vh; 
+    display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center; padding:0 20px; position:relative;
+  }
+.hero::before {
+    pointer-events: none;
+}
+  .hero h3, .hero h1, .hero p, .hero .btn { position:relative; z-index:2; }
+  .hero h3 { font-size:22px; color:#ffeb3b; font-weight:600; margin-bottom:10px; text-shadow:2px 2px 6px rgba(0,0,0,0.8); }
+  .hero h1 { font-size:52px; font-weight:800; color:#fff; margin-bottom:15px; text-shadow:3px 3px 10px rgba(0,0,0,0.9); }
+  .hero p { font-size:20px; color:#e0e0e0; margin-bottom:25px; text-shadow:2px 2px 6px rgba(0,0,0,0.8); }
+  .hero .btn { background:#82c91e; color:#fff; border:none; padding:14px 32px; font-size:18px; font-weight:600; border-radius:8px; cursor:pointer; transition:0.3s; text-shadow:1px 1px 4px rgba(0,0,0,0.6);}
+  .hero .btn:hover { background:#5fa013; }
+
+  .languages-container {
+    display:flex; gap:10px; overflow-x:auto; padding:10px; width:100%; position:fixed; bottom:20px; left:50%; transform:translateX(-50%);
+    background: rgba(0,0,0,0.2); border-radius:25px; z-index:2000;
+  }
+  .lang-card { flex:0 0 auto; border-radius:20px; padding:10px 12px; text-align:center; cursor:pointer; min-width:100px; color:#fff; font-weight:600; transition:0.3s; box-shadow:0 4px 12px rgba(0,0,0,0.3); }
+  .lang-card:hover { transform:translateY(-6px) scale(1.05); }
+  .lang-icon { font-size:28px; margin-bottom:6px; display:block; }
+
+  .languages-container::-webkit-scrollbar { display:none; }
+  .languages-container { -ms-overflow-style:none; scrollbar-width:none; }
+
+  .floating { animation: floatUpDown 3s ease-in-out infinite alternate; }
+  @keyframes floatUpDown { 0% { transform:translateY(0px); } 50% { transform:translateY(-6px); } 100% { transform:translateY(0px); } }
+
+  @media(max-width:768px){ .hero h1{font-size:32px;} .hero p{font-size:16px;} }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/7657/7657425.png">
+        🍃CROPNEXA
+    </div>
+
+    <nav>
+        
+<button onclick="logout()" class="logout-btn">Logout</button>
+        
+    </nav>
+</header>
+<script>
+if(localStorage.getItem('isLoggedIn') !== 'true'){
+    alert("Please login first!");
+    window.location.href = "index.html"; 
+}
+</script>
+
+
+
+<section class="hero">
+  <h3 id="subtitle">Welcome to 🌱CropNexa</h3>
+  <h1 id="title">An AI-Powered Crop Recommendation System</h1>
+  <p id="description">Helping farmers choose the right crops with AI-powered insights on soil, weather, and markets.</p>
+  
+  <button class="btn" id="getStarted" onclick="goToUpload()">Get Started</button>
+</section>
+
+
+<script>
+
+
+const translations = {
+english:{subtitle:"Welcome to 🌱CropNexa", title:"An AI-Powered Crop Recommendation System", description:"Helping farmers choose the right crops with AI-powered insights on soil, weather, and markets.", getStarted:"Get Started"},
+hindi:{subtitle:"🌱CropNexa में आपका स्वागत है", title:"एआई-समर्थित फ़सल अनुशंसा प्रणाली", description:"किसानों को मिट्टी, मौसम और बाजार पर AI इनसाइट्स के साथ सही फसल चुनने में मदद करता है।", getStarted:"शुरू करें"},
+telugu:{subtitle:"🌱CropNexa కి స్వాగతం", title:"AI ఆధారిత పంట సిఫార్సు వ్యవస్థ", description:"రైతులు సరైన పంటను ఎంచుకోవడానికి AI సూచనలతో సహాయం.", getStarted:"ప్రారంభించండి"},
+tamil:{subtitle:"🌱CropNexa வரவேற்கிறது", title:"AI சார்ந்த பயிர் பரிந்துரை அமைப்பு", description:"விவசாயிகள் சரியான பயிரை தேர்வு செய்ய AI வழிகாட்டலுடன் உதவி.", getStarted:"தொடங்கு"},
+kannada:{subtitle:"🌱CropNexa ಗೆ ಸ್ವಾಗತ", title:"AI-ಆಧಾರಿತ ಬೆಳೆಯ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ", description:"ರೈತರಿಗೆ AI ಸೂಚನೆಗಳೊಂದಿಗೆ ಸರಿಯಾದ ಬೆಳೆ ಆಯ್ಕೆ ಮಾಡಲು ಸಹಾಯ.", getStarted:"ಪ್ರಾರಂಭಿಸಿ"},
+malayalam:{subtitle:"🌱CropNexa-ലേക്ക് സ്വാഗതം", title:"AI അധിഷ്ഠിത വിള ശിപാർശാ സംവിധാനം", description:"വർഷകർക്ക് ശരിയായ വിള തിരഞ്ഞെടുക്ക AI സഹായം.", getStarted:"ആരംഭിക്കുക"},
+bengali:{subtitle:"🌱CropNexa-এ স্বাগতম", title:"AI-চালিত ফসল সুপারিশ সিস্টেম", description:"কৃষকদের সঠিক ফসল বেছে নিতে AI সহায়তা।", getStarted:"শুরু করুন"},
+marathi:{subtitle:"🌱CropNexa मध्ये स्वागत आहे", title:"AI-आधारित पीक शिफारस प्रणाली", description:"शेतकऱ्यांना योग्य पीक निवडण्यात AI मदत.", getStarted:"सुरू करा"},
+gujarati:{subtitle:"🌱CropNexa માં આપનું સ્વાગત છે", title:"AI આધારિત પાક સૂચન સિસ્ટમ", description:"કિસાનોએ યોગ્ય પાક પસંદ કરવા માટે AI મદદ.", getStarted:"શરૂ કરો"},
+punjabi:{subtitle:"🌱CropNexa ਵਿੱਚ ਸਵਾਗਤ ਹੈ", title:"AI-ਅਧਾਰਿਤ ਫਸਲ ਸਿਫਾਰਿਸ਼ ਸਿਸਟਮ", description:"ਕਿਸਾਨਾਂ ਨੂੰ ਸਹੀ ਫਸਲ ਚੁਣਨ ਵਿੱਚ AI ਸਹਾਇਤਾ.", getStarted:"ਸ਼ੁਰੂ ਕਰੋ"},
+odia:{subtitle:"🌱CropNexaକୁ ସ୍ବାଗତ", title:"AI ଆଧାରିତ ଫସଲ ସୁପାରିଶ ପ୍ରଣାଳୀ", description:"କୃଷକମାନେ ସଠିକ୍ ଫସଲ ବାଛିବା ପାଇଁ AI ସହାୟତା.", getStarted:"ଆରମ୍ଭ କରନ୍ତୁ"},
+assamese:{subtitle:"🌱CropNexa-লৈ স্বাগতম", title:"AI-আধাৰিত ফচল পৰামৰ্শ ব্যৱস্থা", description:"কৃষকসকলক সঠিক ফচল বাছনি কৰিবলৈ AI সহায়তা.", getStarted:"শুরু কৰক"},
+sindhi:{subtitle:"🌱CropNexa ۾ ڀليڪار", title:"AI تي ٻڌل فصل جي سفارش وارو نظام", description:"ڪسانن کي صحيح فصل چونڊڻ ۾ AI مدد.", getStarted:"شروع ڪريو"},
+kashmiri:{subtitle:"🌱CropNexa میں خوش آمدید", title:"AI پر مبنی فصل کی سفارش", description:"کسانوں کو صحیح فصل منتخب کرنے میں AI مدد.", getStarted:"شروع کریں"},
+bhojpuri:{subtitle:"🌱CropNexa में स्वागत बा", title:"AI आधारित फ़सल सिफारिश प्रणाली", description:"किसानन के सही फ़सल चुनला में AI मदद.", getStarted:"शुरू करीं"},
+spanish:{
+    subtitle:"🌱Bienvenido a CropNexa",
+    title:"Un sistema de recomendación de cultivos impulsado por IA",
+    description:"Ayudando a los agricultores a elegir el cultivo adecuado con conocimientos basados en IA sobre suelo, clima y mercado.",
+    getStarted:"Comenzar"
+},
+
+french:{
+    subtitle:"🌱Bienvenue sur CropNexa",
+    title:"Système de recommandation de cultures alimenté par l’IA",
+    description:"Aide les agriculteurs à choisir les bonnes cultures grâce à l’analyse IA du sol, du climat et du marché.",
+    getStarted:"Commencer"
+},
+
+arabic:{
+    subtitle:"🌱مرحبًا بكم في CropNexa",
+    title:"نظام توصية بالمحاصيل مدعوم بالذكاء الاصطناعي",
+    description:"يساعد المزارعين على اختيار المحصول المناسب باستخدام تحليلات الذكاء الاصطناعي للتربة والطقس والأسواق.",
+    getStarted:"ابدأ الآن"
+},
+
+chinese:{
+    subtitle:"🌱欢迎来到 CropNexa",
+    title:"AI 驱动的作物推荐系统",
+    description:"通过 AI 分析土壤、天气和市场，帮助农民选择最佳作物。",
+    getStarted:"开始"
+},
+
+japanese:{
+    subtitle:"🌱CropNexa へようこそ",
+    title:"AI を活用した作物推薦システム",
+    description:"AI による土壌・天候・市場分析で最適な作物選びをサポートします。",
+    getStarted:"開始する"
+},
+
+german:{
+    subtitle:"🌱Willkommen bei CropNexa",
+    title:"KI-gestütztes Empfehlungssystem für Nutzpflanzen",
+    description:"Hilft Landwirten, basierend auf Boden-, Wetter- und Marktanalysen durch KI, die besten Pflanzen auszuwählen.",
+    getStarted:"Starten"
+},
+
+portuguese:{
+    subtitle:"🌱Bem-vindo ao CropNexa",
+    title:"Sistema de recomendação de culturas baseado em IA",
+    description:"Ajudando agricultores a escolher a cultura certa com análises de solo, clima e mercado usando IA.",
+    getStarted:"Começar"
+},
+
+italian:{
+    subtitle:"🌱Benvenuto su CropNexa",
+    title:"Sistema di raccomandazione delle colture basato su IA",
+    description:"Aiuta gli agricoltori a scegliere le colture migliori tramite analisi IA di suolo, clima e mercato.",
+    getStarted:"Inizia"
+},
+
+russian:{
+    subtitle:"🌱Добро пожаловать в CropNexa",
+    title:"Система рекомендаций по выращиванию культур на основе ИИ",
+    description:"Помогает фермерам выбирать подходящие культуры с помощью анализа почвы, погоды и рынка на базе ИИ.",
+    getStarted:"Начать"
+},
+
+korean:{
+    subtitle:"🌱CropNexa에 오신 것을 환영합니다",
+    title:"AI 기반 작물 추천 시스템",
+    description:"AI가 토양, 날씨, 시장 데이터를 분석하여 농부가 올바른 작물을 선택하도록 도와줍니다.",
+    getStarted:"시작하기"
+}
+
+};
+
+const audioMap = {
+  english: "{{ url_for('static', filename='audios/english.mp3') }}",
+  hindi: "{{ url_for('static', filename='audios/hindi.mp3') }}",
+  telugu: "{{ url_for('static', filename='audios/telugu.mp3') }}",
+  tamil: "{{ url_for('static', filename='audios/tamil.mp3') }}",
+  kannada: "{{ url_for('static', filename='audios/kannada.mp3') }}",
+  malayalam: "{{ url_for('static', filename='audios/malayalam.mp3') }}",
+  bengali: "{{ url_for('static', filename='audios/bengali.mp3') }}",
+  marathi: "{{ url_for('static', filename='audios/marati.mp3') }}",
+  gujarati: "{{ url_for('static', filename='audios/gujarati.mp3') }}",
+  punjabi: "{{ url_for('static', filename='audios/punjabi.mp3') }}",
+  odia: "{{ url_for('static', filename='audios/odia.mp3') }}",
+  assamese: "{{ url_for('static', filename='audios/assamese.mp3') }}",
+  sindhi: "{{ url_for('static', filename='audios/sindhi.mp3') }}",
+  kashmiri: "{{ url_for('static', filename='audios/kashmiri.mp3') }}",
+  bhojpuri: "{{ url_for('static', filename='audios/bhojpuri.mp3') }}",
+  french: "{{ url_for('static', filename='audios/french.mp3') }}",
+  arabic: "{{ url_for('static', filename='audios/arabic.mp3') }}",
+  chinese: "{{ url_for('static', filename='audios/chinese.mp3') }}",
+  japanese: "{{ url_for('static', filename='audios/japanese.mp3') }}",
+  german: "{{ url_for('static', filename='audios/german.mp3') }}",
+  portuguese: "{{ url_for('static', filename='audios/portuguese.mp3') }}",
+  italian: "{{ url_for('static', filename='audios/italian.mp3') }}",
+  russian: "{{ url_for('static', filename='audios/russian.mp3') }}",
+  korean: "{{ url_for('static', filename='audios/korean.mp3') }}",
+  spanish: "{{ url_for('static', filename='audios/spanish.mp3') }}"
+};
+
+
+let audioPlayer = new Audio();
+
+function translatePage(lang){
+  if(translations[lang]){
+    document.getElementById("subtitle").innerText = translations[lang].subtitle;
+    document.getElementById("title").innerText = translations[lang].title;
+    document.getElementById("description").innerText = translations[lang].description;
+    document.getElementById("getStarted").innerText = translations[lang].getStarted;
+
+    localStorage.setItem('selectedLang', lang);
+
+    audioPlayer.pause();
+    audioPlayer.currentTime = 0;
+    audioPlayer.src = audioMap[lang];
+    audioPlayer.play();
+  }
+}
+
+window.addEventListener('load', () => {
+  const savedLang = localStorage.getItem('selectedLang');
+  if(savedLang) translatePage(savedLang);
+});
+
+function goToUpload(){
+  window.location.href = "{{ url_for('upload') }}";
+}
+</script>
+
+
+</body>
+</html>

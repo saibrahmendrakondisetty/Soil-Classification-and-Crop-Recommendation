@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About CropNexa</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: "Poppins", sans-serif;
+background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e")
+            no-repeat center/cover;
+                    color: white; 
+    }
+
+    header {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        padding: 25px 60px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 28px;
+        font-weight: 800;
+        color:white;
+    }
+    .logo img { width: 40px; }
+.plant-btn {
+        padding: 10px 26px;
+        border: 2px solid #45e345;
+        background: transparent;
+        color: white;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        font-size: 16px;
+    }
+
+    nav a { text-decoration: none; color: white; transition: 0.3s; }
+    nav a:hover { opacity: 0.7; }
+
+
+    .section {
+        padding: 80px 60px;
+        text-align: center;
+    }
+
+    .title {
+        font-size: 50px;
+        font-weight: 800;
+        margin-bottom: 10px;
+        color: white;
+        animation: fadeUp 1s ease;
+    }
+
+    .subtitle {
+        font-size: 20px;
+        color: white;
+        opacity: 0.7;
+        margin-bottom: 60px;
+        animation: fadeUp 1.5s ease;
+    }
+
+    /* CARDS */
+    .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 35px;
+        padding: 0 40px;
+    }
+
+    .card {
+        background: white;
+        padding: 35px 30px;
+        border-radius: 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        transition: 0.4s;
+        animation: fadeUp 1.5s ease;
+    }
+
+    .card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+
+    .icon {
+        font-size: 55px;
+        margin-bottom: 20px;
+        color:white;
+    }
+
+    .card-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #004d00;
+    }
+    .cta-btn {
+        padding: 15px 45px;
+        background: #45e345;
+        border: none;
+        color: #004400;
+        font-weight: 700;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+    .card p {
+        font-size: 15px;
+        line-height: 24px;
+        color: #003300;
+        opacity: 0.75;
+    }
+
+    @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    footer {
+        padding: 25px;
+        text-align: center;
+        margin-top: 220px;
+        font-size: 14px;
+        opacity: 0.7;
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="https://cdn-icons-png.flaticon.com/512/7657/7657425.png">
+        🍃CROPNEXA
+    </div>
+
+    <nav>
+    <a href="{{ url_for('home') }}">HOME</a>
+    <a href="{{ url_for('about') }}">ABOUT US</a>
+    <a href="{{ url_for('guidelines') }}">GUIDELINES</a>
+        <button class="plant-btn">CONTACT US</button>
+        <div class="menu-icon">☰</div>
+    </nav>
+</header>
+
+<section class="section">
+
+    <h1 class="title">About CropNexa</h1>
+    <p class="subtitle">Smart • Simple • Science-Driven Farming</p>
+
+    <!-- CARD GRID -->
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🌱</div>
+            <div class="card-title">Our Purpose</div>
+            <p>To help farmers choose the right crop at the right time using AI & weather data.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <div class="card-title">How We Work</div>
+            <p>Soil image + live weather + AI analysis = accurate crop recommendations.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📈</div>
+            <div class="card-title">Our Goal</div>
+            <p>Increase yield, reduce risk, and make modern farming accessible to everyone.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌦️</div>
+            <div class="card-title">Why It Matters</div>
+            <p>Weather is unpredictable — AI helps you avoid crop failure and choose safely.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌍</div>
+            <div class="card-title">Future Vision</div>
+            <p>Full farming assistant: pests, fertilizers, irrigation & multilingual support.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 CropNexa — Designed for Smarter Farming
+</footer>
+
+</body>
+</html>

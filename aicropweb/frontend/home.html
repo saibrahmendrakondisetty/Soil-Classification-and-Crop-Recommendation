@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CropNexa</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      overflow-y: auto;
+      background: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    header {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      padding: 25px 60px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .logo img {
+      width: 40px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      font-size: 16px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      opacity: 0.7;
+    }
+
+    .lang-btn {
+      padding: 10px 22px;
+      border: 2px solid #45e345;
+      background: transparent;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .menu-icon {
+      font-size: 24px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 35px;
+      right: 0;
+      background: rgba(20, 80, 30, 0.95);
+      color: white;
+      border-radius: 10px;
+      padding: 10px 20px;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 100;
+      min-width: 150px;
+    }
+
+    .dropdown-menu a {
+      color: white;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .content {
+      max-width: 950px;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(8px);
+      padding: 40px 30px;
+      border-radius: 24px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .content h1 {
+      font-size: 92px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      transition: 0.5s;
+    }
+
+    .content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      line-height: 32px;
+      transition: 0.5s;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-top: 15px;
+    }
+
+    .cta-btn {
+      padding: 15px 40px;
+      background: #45e345;
+      border: none;
+      color: #004400;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 18px rgba(69, 227, 69, 0.5);
+    }
+
+    .secondary-btn {
+      padding: 15px 32px;
+      background: transparent;
+      border: 2px solid #ffffff;
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 40px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s ease;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .language-select {
+      padding: 12px 18px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      min-width: 220px;
+      font-weight: 600;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 2px solid #45e345;
+      color: #45e345;
+      background: transparent;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 24px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .arrow:hover {
+      background: rgba(69, 227, 69, 0.12);
+    }
+
+    .left-arrow {
+      left: 40px;
+    }
+
+    .right-arrow {
+      right: 40px;
+    }
+
+    .slide-box {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+      display: inline-block;
+      text-align: center;
+    }
+
+    .steps {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 120px;
+    }
+
+    .step img {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .arrow-flow {
+      font-size: 32px;
+      font-weight: 900;
+      color: #45e345;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+    }
+
+    .live-updates,
+    .accuracy-section,
+    .map-section {
+      background: rgba(0, 0, 0, 0.65);
+      padding: 80px 10%;
+      margin-top: 40px;
+      border-radius: 20px;
+    }
+
+    .live-updates {
+      background: #0e1f16;
+      color: white;
+      padding: 80px 10%;
+      text-align: center;
+    }
+
+    .impact-section {
+      padding: 5px 8%;
+      text-align: center;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 28px;
+      margin: 40px auto;
+      max-width: 1500px;
+    }
+
+    .impact-title {
+      font-size: 38px;
+      font-weight: 800;
+      margin-bottom: 0;
+      color: #eaffea;
+      letter-spacing: 1px;
+    }
+
+    .impact-cards {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .impact-card {
+      width: 280px;
+      padding: 40px 25px;
+      border-radius: 22px;
+      background: rgba(0, 0, 0, 0.2);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .impact-card:hover {
+      transform: translateY(-8px) scale(1.04);
+      box-shadow: 0 26px 55px rgba(0, 0, 0, 0.75);
+    }
+
+    .impact-card h3 {
+      font-size: 46px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #45ff7a, #baffc9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .impact-card p {
+      font-size: 15px;
+      color: #dff6e4;
+      letter-spacing: 0.4px;
+    }
+
+    .accuracy-pro {
+      width: 80%;
+      margin: auto;
+      text-align: center;
+      background: rgba(0,0,0,0.35);
+      backdrop-filter: blur(12px);
+      padding: 60px;
+      border-radius: 25px;
+      margin-top: 80px;
+    }
+
+    .accuracy-pro h2 {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 45px;
+      color: white;
+    }
+
+    .accuracy-box {
+      margin-bottom: 40px;
+    }
+
+    .accuracy-box p {
+      font-size: 20px;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 12px;
+    }
+
+    .accuracy-bar {
+      width: 100%;
+      height: 45px;
+      border-radius: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accuracy-bar span {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      font-weight: 800;
+      color: #000;
+    }
+
+    .green {
+      background: linear-gradient(90deg, #00ff8f, #008f55);
+      width: 92%;
+      box-shadow: 0 0 28px #00ff8f;
+    }
+
+    .yellow {
+      background: linear-gradient(90deg, #ffb300, #9c6800);
+      width: 68%;
+      box-shadow: 0 0 28px #ffb300;
+    }
+
+    .india-map-box {
+      margin-top: 40px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(0,255,100,0.25);
+    }
+
+    .social-footer {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 18px;
+      z-index: 999;
+    }
+
+    .social-footer a {
+      color: #9dffb0;
+      font-size: 20px;
+      background: rgba(0,0,0,0.45);
+      padding: 10px;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .social-footer a:hover {
+      background: #3cff6b;
+      color: #000;
+    }
+
+    .language-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    .language-modal-content {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      color: #111;
+      border-radius: 24px;
+      padding: 35px 28px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .language-modal-content h2 {
+      margin-bottom: 10px;
+      font-size: 28px;
+      color: #14532d;
+    }
+
+    .language-modal-content p {
+      color: #444;
+      margin-bottom: 25px;
+      line-height: 1.6;
+    }
+
+    .language-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .language-grid button {
+      padding: 16px 12px;
+      border: none;
+      border-radius: 16px;
+      background: #e8fbe8;
+      color: #14532d;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .language-grid button:hover {
+      background: #45e345;
+      color: #003d00;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 992px) {
+      .content h1 {
+        font-size: 64px;
+      }
+
+      header {
+        padding: 20px 25px;
+      }
+
+      nav {
+        gap: 16px;
+      }
+
+      .left-arrow {
+        left: 10px;
+      }
+
+      .right-arrow {
+        right: 10px;
+      }
+
+      .accuracy-pro {
+        width: 92%;
+        padding: 35px 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .content {
+        padding: 28px 18px;
+      }
+
+      .content h1 {
+        font-size: 46px;
+      }
+
+      .content p {
+        font-size: 17px;
+        line-height: 28px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .language-select {
+        width: 100%;
+      }
+
+      .arrow {
+        display: none;
+      }
+
+      .impact-card {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      .language-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .social-footer {
+        bottom: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="language-modal" id="languageModal">
+    <div class="language-modal-content">
+      <h2>Select Your Language</h2>
+      <p>Choose the language you are comfortable with. You can change it anytime later.</p>
+      <div class="language-grid">
+        <button onclick="setLanguage('english')">🌐 English</button>
+        <button onclick="setLanguage('telugu')">🏯 తెలుగు</button>
+        <button onclick="setLanguage('tamil')">🏝️ தமிழ்</button>
+        <button onclick="setLanguage('hindi')">🛕 हिंदी</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">
+      <img src="https://cdn-icons-png.flaticon.com/512/7657/7657425.png" alt="CropNexa Logo">
+      🍃CROPNEXA
+    </div>
+
+    <nav>
+      <a href="{{ url_for('home') }}">HOME</a>
+      <a href="{{ url_for('about') }}">ABOUT US</a>
+      <a href="/guidelines">GUIDELINES</a>
+      <button class="lang-btn" onclick="openLanguageModal()">🌐 Language</button>
+      <div class="menu-icon">☰
+        <div class="dropdown-menu" id="dropdownMenu">
+          <a href="#">Feedback</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <button class="arrow left-arrow" onclick="prevSlide()">❮</button>
+
+    <div class="content">
+      <h1 id="slideTitle">CROPNEXA</h1>
+      <p id="slideText">
+        CropNexa is an AI-powered crop recommendation system that analyzes your soil, weather, and climate to suggest the best crop for maximum yield.
+      </p>
+
+      <div class="hero-actions" id="heroActions">
+        <select id="languageSelect" class="language-select" onchange="saveLanguageAndTranslate(this.value)">
+          <option value="english">🌐 English</option>
+          <option value="hindi">🛕 हिंदी</option>
+          <option value="telugu">🏯 తెలుగు</option>
+          <option value="tamil">🏝️ தமிழ்</option>
+          <option value="kannada">🏞️ ಕನ್ನಡ</option>
+          <option value="malayalam">🛶 മലയാളം</option>
+          <option value="bengali">🛶 বাংলা</option>
+          <option value="marathi">🏰 मराठी</option>
+          <option value="gujarati">🏖️ ગુજરાતી</option>
+          <option value="punjabi">🌾 ਪੰਜਾਬੀ</option>
+          <option value="odia">🏯 ଓଡ଼ିଆ</option>
+          <option value="assamese">🌾 অসমীয়া</option>
+          <option value="sindhi">🕌 سنڌي</option>
+          <option value="kashmiri">🏔️ کشمير</option>
+          <option value="bhojpuri">🌾 भोजपुरी</option>
+          <option value="french">🇫🇷 Français</option>
+          <option value="arabic">🇸🇦 العربية</option>
+          <option value="chinese">🇨🇳 中文</option>
+          <option value="japanese">🇯🇵 日本語</option>
+          <option value="german">🇩🇪 Deutsch</option>
+          <option value="portuguese">🇵🇹 Português</option>
+          <option value="italian">🇮🇹 Italiano</option>
+          <option value="russian">🇷🇺 Русский</option>
+          <option value="korean">🇰🇷 한국어</option>
+          <option value="spanish">🇪🇸 Español</option>
+        </select>
+
+        <button class="cta-btn" onclick="goToGetStarted()">Start Crop Check</button>
+        <button class="secondary-btn" onclick="scrollToSection('impact')">See Impact</button>
+      </div>
+    </div>
+
+    <button class="arrow right-arrow" onclick="nextSlide()">❯</button>
+  </section>
+
+  <section class="live-updates" id="impact">
+    <section class="impact-section">
+      <h2 class="impact-title">Our Impact</h2>
+
+      <div class="impact-cards">
+        <div class="impact-card">
+          <h3 class="counter" data-target="12480">0</h3>
+          <p>Farmers Using CropNexa</p>
+        </div>
+
+        <div class="impact-card">
+          <h3 class="counter" data-target="35890">0</h3>
+          <p>Crop Predictions Made</p>
+        </div>
+
+        <div class="impact-card">
+          <h3 class="counter" data-target="21">0</h3>
+          <p>Indian States Covered</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="accuracy-pro">
+      <h2>Accuracy Comparison</h2>
+
+      <div class="accuracy-box">
+        <p>CropNexa</p>
+        <div class="accuracy-bar green">
+          <span>92%</span>
+        </div>
+      </div>
+
+      <div class="accuracy-box">
+        <p>Other Platforms</p>
+        <div class="accuracy-bar yellow">
+          <span>68%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="india-map-box">
+      <iframe
+        src="https://simplemaps.com/static/svg/in_dark.svg"
+        width="100%"
+        height="500"
+        style="border:0;"
+        loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <div class="social-footer">
+    <a href="#">I</a>
+    <a href="#">F</a>
+    <a href="#">L</a>
+    <a href="#">Y</a>
+  </div>
+
+  <script>
+    let slide = 1;
+
+    const menuIcon = document.querySelector('.menu-icon');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const languageModal = document.getElementById('languageModal');
+    const languageSelect = document.getElementById('languageSelect');
+
+    menuIcon.addEventListener('click', () => {
+      dropdownMenu.style.display = dropdownMenu.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (!menuIcon.contains(e.target)) {
+        dropdownMenu.style.display = 'none';
+      }
+    });
+
+    function openLanguageModal() {
+      languageModal.style.display = 'flex';
+    }
+
+    function setLanguage(lang) {
+      localStorage.setItem('selectedLang', lang);
+      languageSelect.value = lang;
+      languageModal.style.display = 'none';
+      translatePage(lang);
+    }
+
+    function saveLanguageAndTranslate(lang) {
+      localStorage.setItem('selectedLang', lang);
+      translatePage(lang);
+    }
+
+    function goToGetStarted() {
+      const selectedLang = document.getElementById("languageSelect").value;
+      localStorage.setItem("selectedLang", selectedLang);
+      window.location.href = "{{ url_for('getstarted') }}";
+    }
+
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    function updateSlide() {
+      let title = document.getElementById("slideTitle");
+      let text = document.getElementById("slideText");
+      let heroActions = document.getElementById("heroActions");
+
+      if (slide === 1) {
+        title.textContent = "CROPNEXA";
+        text.innerHTML = "CropNexa is an AI-powered crop recommendation system that analyzes your soil, weather, and climate to suggest the best crop for maximum yield.";
+        heroActions.style.display = "flex";
+      }
+
+      if (slide === 2) {
+        title.textContent = "How CropNexa Works";
+        text.innerHTML = `
+          <div class="slide-box">
+            <div class="steps">
+              <div class="step">
+                <img src="soilimage.webp" alt="Soil">
+                <p>1. Upload soil photo</p>
+              </div>
+              <div class="arrow-flow">→</div>
+
+              <div class="step">
+                <img src="weatherimage.webp" alt="Weather">
+                <p>2. System fetches live weather</p>
+              </div>
+              <div class="arrow-flow">→</div>
+
+              <div class="step">
+                <img src="aiimage.jpg" alt="AI">
+                <p>3. AI analyzes soil + weather</p>
+              </div>
+              <div class="arrow-flow">→</div>
+
+              <div class="step">
+                <img src="recom.png" alt="Recommendation">
+                <p>4. Recommend best crop</p>
+              </div>
+            </div>
+          </div>
+        `;
+        heroActions.style.display = "none";
+      }
+
+      if (slide === 3) {
+        title.textContent = "Weather-Based Suggestions";
+        text.innerHTML = `
+          <div class="slide-box">
+            AI predicts the best crops based on rainfall, temperature, humidity, and upcoming climate changes.
+          </div>
+        `;
+        heroActions.style.display = "none";
+      }
+    }
+
+    function nextSlide() {
+      slide++;
+      if (slide > 3) slide = 1;
+      updateSlide();
+    }
+
+    function prevSlide() {
+      slide--;
+      if (slide < 1) slide = 3;
+      updateSlide();
+    }
+
+    function translatePage(language) {
+      const slideTitle = document.getElementById("slideTitle");
+      const slideText = document.getElementById("slideText");
+
+      if (slide !== 1) return;
+
+      if (language === "telugu") {
+        slideTitle.textContent = "క్రాప్‌నెక్సా";
+        slideText.innerHTML = "CropNexa ఒక AI ఆధారిత పంట సిఫార్సు వ్యవస్థ. ఇది మీ నేల, వాతావరణం, మరియు క్లైమేట్‌ను విశ్లేషించి అత్యుత్తమ దిగుబడి కోసం సరైన పంటను సూచిస్తుంది.";
+      } else if (language === "tamil") {
+        slideTitle.textContent = "கிராப்நெக்சா";
+        slideText.innerHTML = "CropNexa என்பது மண், வானிலை மற்றும் காலநிலையை ஆய்வு செய்து அதிக விளைச்சலுக்கு ஏற்ற சிறந்த பயிரை பரிந்துரைக்கும் AI அமைப்பு.";
+      } else if (language === "hindi") {
+        slideTitle.textContent = "क्रॉपनेक्सा";
+        slideText.innerHTML = "CropNexa एक AI आधारित फसल सिफारिश प्रणाली है जो आपकी मिट्टी, मौसम और जलवायु का विश्लेषण करके अधिकतम उपज के लिए सबसे अच्छी फसल सुझाती है।";
+      } else {
+        slideTitle.textContent = "CROPNEXA";
+        slideText.innerHTML = "CropNexa is an AI-powered crop recommendation system that analyzes your soil, weather, and climate to suggest the best crop for maximum yield.";
+      }
+    }
+
+    const counters = document.querySelectorAll(".counter");
+    let started = false;
+
+    function runCounters() {
+      counters.forEach(counter => {
+        counter.innerText = "0";
+        const target = +counter.getAttribute("data-target");
+        const speed = 80;
+
+        const updateCount = () => {
+          const current = parseInt(counter.innerText);
+          const increment = Math.ceil(target / speed);
+
+          if (current < target) {
+            counter.innerText = current + increment;
+            setTimeout(updateCount, 30);
+          } else {
+            counter.innerText = target + "+";
+          }
+        };
+
+        updateCount();
+      });
+    }
+
+    window.addEventListener("scroll", () => {
+      const section = document.querySelector(".impact-section");
+      const sectionTop = section.getBoundingClientRect().top;
+
+      if (sectionTop < window.innerHeight - 100 && !started) {
+        runCounters();
+        started = true;
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedLang = localStorage.getItem("selectedLang");
+
+      if (savedLang) {
+        languageSelect.value = savedLang;
+        translatePage(savedLang);
+      } else {
+        languageModal.style.display = "flex";
+      }
+
+      updateSlide();
+    });
+  </script>
+
+</body>
+</html>

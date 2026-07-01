@@ -1,0 +1,12 @@
+{
+  "name": "aicropweb-frontend",
+  "version": "1.0.0",
+  "description": "AI Crop frontend",
+  "main": "home.html",
+  "scripts": {
+    "start": "live-server --port=5500 --open=home.html"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "soil_type": "Alluvial_Soil",
+    "description": "Fertile soil found in river plains, rich in potash and phosphoric acid.",
+    "recommended_crops": [
+      { "name": "Rice", "ideal_temperature": "20-30", "ideal_humidity": "60-80", "ideal_rainfall": "100-200" },
+      { "name": "Wheat", "ideal_temperature": "15-25", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Sugarcane", "ideal_temperature": "20-35", "ideal_humidity": "50-70", "ideal_rainfall": "150-250" },
+      { "name": "Maize", "ideal_temperature": "18-27", "ideal_humidity": "50-70", "ideal_rainfall": "50-100" },
+      { "name": "Cotton", "ideal_temperature": "21-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Groundnut", "ideal_temperature": "25-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-75" },
+      { "name": "Soybean", "ideal_temperature": "20-30", "ideal_humidity": "50-70", "ideal_rainfall": "60-120" }
+    ]
+  },
+  {
+    "soil_type": "Arid_Soil",
+    "description": "Sandy soil with low water retention.",
+    "recommended_crops": [
+      { "name": "Millets",  "ideal_temperature": "25-40", "ideal_humidity": "10-30", "ideal_rainfall": "0-50" },
+      { "name": "Barley", "ideal_temperature": "15-25", "ideal_humidity": "30-50", "ideal_rainfall": "30-60" },
+      { "name": "Groundnut", "ideal_temperature": "25-30", "ideal_humidity": "40-60", "ideal_rainfall": "40-70" },
+      { "name": "Date Palm", "ideal_temperature": "30-45", "ideal_humidity": "10-30", "ideal_rainfall": "0-30" }
+    ]
+  },
+  {
+    "soil_type": "Black_Soil",
+    "description": "Clayey soil with high moisture retention.",
+    "recommended_crops": [
+      { "name": "Cotton", "ideal_temperature": "21-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Soybean", "ideal_temperature": "20-30", "ideal_humidity": "50-70", "ideal_rainfall": "60-120" },
+      { "name": "Sugarcane", "ideal_temperature": "20-35", "ideal_humidity": "50-70", "ideal_rainfall": "150-250" },
+      { "name": "Wheat", "ideal_temperature": "15-25", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Millets", "ideal_temperature": "25-35", "ideal_humidity": "30-50", "ideal_rainfall": "40-80" }
+    ]
+  },
+  {
+    "soil_type": "Laterite_Soil",
+    "description": "Highly leached soil, rich in iron and aluminum.",
+    "recommended_crops": [
+      { "name": "Tea", "ideal_temperature": "20-30", "ideal_humidity": "70-90", "ideal_rainfall": "150-300" },
+      { "name": "Coffee", "ideal_temperature": "15-28", "ideal_humidity": "70-85", "ideal_rainfall": "150-250" },
+      { "name": "Cashew", "ideal_temperature": "25-30", "ideal_humidity": "60-70", "ideal_rainfall": "100-200" },
+      { "name": "Rubber", "ideal_temperature": "25-35", "ideal_humidity": "70-90", "ideal_rainfall": "200-300" }
+    ]
+  },
+  {
+    "soil_type": "Mountain_Soil",
+    "description": "Rich in organic matter, acidic to neutral, found in hilly regions.",
+    "recommended_crops": [
+      { "name": "Tea", "ideal_temperature": "15-25", "ideal_humidity": "60-80", "ideal_rainfall": "150-300" },
+      { "name": "Coffee", "ideal_temperature": "15-25", "ideal_humidity": "60-80", "ideal_rainfall": "150-250" },
+      { "name": "Potatoes", "ideal_temperature": "15-25", "ideal_humidity": "60-80", "ideal_rainfall": "150-250" },
+      { "name": "Fruits", "ideal_temperature": "15-25", "ideal_humidity": "60-80", "ideal_rainfall": "150-300" }
+    ]
+  },
+  {
+    "soil_type": "Red_Soil",
+    "description": "Iron-rich soil with low nitrogen content.",
+    "recommended_crops": [
+      { "name": "Millets", "ideal_temperature": "25-35", "ideal_humidity": "30-50", "ideal_rainfall": "40-80" },
+      { "name": "Pulses", "ideal_temperature": "20-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Groundnut", "ideal_temperature": "25-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-75" },
+      { "name": "Cotton", "ideal_temperature": "21-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Maize", "ideal_temperature": "18-27", "ideal_humidity": "50-70", "ideal_rainfall": "50-100" }
+    ]
+  },
+  {
+    "soil_type": "Yellow_Soil",
+    "description": "High in calcium, low in nitrogen and organic matter.",
+    "recommended_crops": [
+      { "name": "Cotton", "ideal_temperature": "21-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Pulses", "ideal_temperature": "20-30", "ideal_humidity": "40-60", "ideal_rainfall": "50-100" },
+      { "name": "Millets", "ideal_temperature": "25-35", "ideal_humidity": "30-50", "ideal_rainfall": "40-80" }
+    ]
+  }
+]
